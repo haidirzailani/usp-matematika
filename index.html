@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator & Penyelesaian Bunga Majemuk</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f0f2f5; }
+        .card { background: white; padding: 25px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1, h2 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .formula-box { background: #eef7ff; border-left: 6px solid #3498db; padding: 15px; font-size: 1.2rem; margin: 15px 0; }
+        input { width: 100%; padding: 12px; margin: 10px 0 20px 0; border: 1px solid #ddd; border-radius: 6px; display: block; }
+        button { background: #3498db; color: white; padding: 12px; border: none; border-radius: 6px; cursor: pointer; width: 100%; font-size: 1.1rem; font-weight: bold; }
+        button:hover { background: #2980b9; }
+        #penyelesaian { margin-top: 20px; padding: 20px; background: #fff9db; border: 1px dashed #f1c40f; border-radius: 8px; display: none; }
+        .step { margin-bottom: 10px; padding-left: 10px; border-left: 3px solid #f39c12; }
+        .final-res { font-size: 1.3rem; color: #27ae60; font-weight: bold; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Materi Bunga Majemuk</h1>
+    <p>Bunga majemuk dihitung dari saldo pokok ditambah bunga yang telah diakumulasikan sebelumnya.</p>
+    <div class="formula-box">
+        <strong>Rumus:</strong> $M_n = M_0 (1 + i)^n$
+    </div>
+</div>
+
+<div class="card">
+    <h2>Kalkulator & Langkah Penyelesaian</h2>
+    <label>Modal Awal ($M_0$):</label>
+    <input type="number" id="m0" placeholder="Masukkan jumlah uang, misal: 1000000">
+
+    <label>Suku Bunga per Tahun ($i$ dalam %):</label>
+    <input type="number" id="i_percent" placeholder="Misal: 10">
+
+    <label>Jangka Waktu ($n$ dalam tahun):</label>
+    <input type="number" id="n_time" placeholder="Misal: 3">
+
+    <button onclick="hitungDenganLangkah()">Hitung & Tampilkan Cara</button>
+
+    <div id="penyelesaian">
+        <h3>Langkah Penyelesaian:</h3>
+        <div id="langkah-langkah"></div>
+    </div>
+</div>
+
+<script>
+    function hitungDenganLangkah() {
+        // Ambil Nilai
+        const m0 = parseFloat(document.getElementById('m0').value);
+        const iPercent = parseFloat(document.getElementById('i_percent').value);
+        const n = parseFloat(document.getElementById('n_time').value);
+
+        if (isNaN(m0) || isNaN(iPercent) || isNaN(n)) {
+            alert("Harap isi semua kolom dengan angka.");
+            return;
+        }
+
+        const iDesimal = iPercent / 100;
+        const factor = 1 + iDesimal;
+        const result = m0 * Math.pow(factor, n);
+
+        // Tampilkan Div Penyelesaian
+        const divPenyelesaian = document.getElementById('penyelesaian');
+        const divLangkah = document.getElementById('langkah-langkah');
+        divPenyelesaian.style.display = 'block';
+
+        // Susun Langkah-langkah
+        let htmlLangkah = `
+            <div class="step"><strong>1. Identifikasi Data:</strong><br>
+                M₀ = Rp ${m0.toLocaleString('id-ID')}<br>
+                i = ${iPercent}% = ${iDesimal}<br>
+                n = ${n} tahun
+            </div>
+            
+            <div class="step"><strong>2. Masukkan ke Rumus:</strong><br>
+                Mₙ = ${m0.toLocaleString('id-ID')} × (1 + ${iDesimal})<sup>${n}</sup>
+            </div>
+
+            <div class="step"><strong>3. Hitung di dalam Kurung:</strong><br>
+                Mₙ = ${m0.toLocaleString('id-ID')} × (${factor.toFixed(2)})<sup>${n}</sup>
+            </div>
+
+            <div class="step"><strong>4. Hitung Pangkat:</strong><br>
+                Mₙ = ${m0.toLocaleString('id-ID')} × ${Math.pow(factor, n).toFixed(4)}
+            </div>
+
+            <div class="final-res">
+                Hasil Akhir (Mₙ): Rp ${result.toLocaleString('id-ID', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+            </div>
+        `;
+
+        divLangkah.innerHTML = htmlLangkah;
+    }
+</script>
+
+</body>
+</html>
